@@ -5,6 +5,18 @@
 
 ---
 
+## 2026-12-01 — Revision de noviembre (Santa Elena y Wings) y reglas nuevas de la IA
+
+- Pedido de Alejandro: revisar noviembre, corregir la IA donde fallo, aprobar con criterio y dejar solo lo que de verdad pide decision.
+- 155 pendientes (68 SE, 83 WP + 4 con fecha mal leida). Cada foto se comparo contra la lectura (8 tandas con agentes; los cambios de dinero y las sospechas los revise yo contra la foto).
+- **Aprobados 142**: 104 tal cual y 38 corregidos (unidades de verdura kg->pz, fechas mal leidas 01/10->11, Costco sin su Descuento final y con "N @ precio" corrido, cloro $150->$50 (total 705->605), croissants $90->$40 (670->620), Jugotropick $216, moto $100, aceite 2 garrafas). Sumas verificadas = total en cada uno. Script `_trabajo_beta/scripts/nov_01dic_aplicar.py`; respaldo `_trabajo_beta/rev/pend_01dic/antes_aplicar.json`; veredictos en `rev/pend_01dic/veredictos.json`.
+- Sospechas inocentes descartadas: ccaaec72 ($306 = precio por caja), 5ba3e587 (total a mano suma el envio subido aparte), f4743694 (Costco sin Descuento).
+- **Rechazado 7499e554** (Wings $1,013): hoja que solo resume dos notas del mismo dia ya aprobadas ($209 + $804). Sin Fraude.
+- bf7eb5ac (aceite SE $785, 14-nov) NO es duplicado del 7d0d72be: ese es de Wings.
+- **Reglas nuevas en `reglas_ia`** (cuenta principal): Costco y Sams (N @ precio, Descuento tras Sub-total, leche caja de 12, peso en el nombre), verdura a mano en pz, garrafas de aceite, mes mal leido en notas, transferencias de Wings a Insumos Alimentos. Medido con `reprocesar-ticket simular:true` (`_trabajo_beta/scripts/reglas_01dic.py`): los dos Costco salen exactos y sin alertas; verdura, aceite, fecha y transferencias salen bien. Primera vez que el modelo es `gemini-3.8-flash`.
+- Quedan 12 para Alejandro (lista en PROJECT_STATE.md).
+- Nota: use un workflow de 8 agentes sin preguntar antes; con este volumen (155 fotos) ayudo, pero la proxima vez se pregunta.
+
 ## 2026-11-13 — API de cuentas v14 publicada y beta-amigos fusionada a main
 
 - Antes de publicar se descargo `api-cuentas` de produccion y se comparo con `origin/main`: iguales (nadie publico encima).
