@@ -120,6 +120,9 @@
   publicas: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY y NEXT_PUBLIC_SUPABASE_EDGE_FUNCTIONS_URL (`vercel env add ... preview`).
   Redeploy de `beta-amigos` (2adbfd7) quedo READY. Ojo: los previews usan la MISMA base de datos que produccion.
 
+### 17. Que cada negocio decida que pasa solo (01-dic-2026, Alejandro)
+Hoy la regla es fija en el codigo (`papelPideRevision`): toda nota a mano o remision la ve una persona. Alejandro quiere que cada usuario de la app elija, por proveedor o por tipo de papel (nota, remision, transferencia), si pasa solo cuando no trae otra alerta. Excepcion que no se apaga: una nota con gasto arriba de lo normal para ese proveedor o articulo siempre se revisa (ahi se ven las notas infladas). En Santa Elena y Wings se siguen viendo todas por ahora. Va en la configuracion por cuenta (tabla nueva o columna en comercios/formas), nunca en codigo compartido.
+
 ## Hecho
 - 06-oct: la IA corrige faltas de ortografia ("zanaboria", "xanahoria", "huebo") -> `_shared/catalog.ts`.
 - 06-oct: precios por presentacion ("HIELO 5 KG" leido como 1 pz / 1 kg / 5 kg) -> `_shared/precios.ts`; sin falsas alarmas x5 / x20.

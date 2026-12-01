@@ -3,7 +3,7 @@
 > Foto del estado de HOY. **Se reescribe en cada cierre de sesion; no se alarga.** Lo que paso en cada sesion va al inicio de `BITACORA_SESIONES.md` y a una nota de `historial`.
 > Cambio de computadora / recuperacion: `RECUPERACION.md` y `DIRECTORIO_CUENTAS.md`.
 >
-> **Ultima actualizacion:** 2026-12-01 (noviembre revisado: 142 aprobados, 12 esperan a Alejandro; 5 reglas nuevas de lectura).
+> **Ultima actualizacion:** 2026-12-01 (noviembre revisado: 149 aprobados, 5 esperan a Alejandro; 5 reglas nuevas de lectura).
 
 ## Produccion
 
@@ -16,7 +16,7 @@
 
 ## Ultimas sesiones (detalle en la bitacora)
 
-- **2026-12-01** — Noviembre revisado contra foto: 142 aprobados, 1 rechazado (hoja resumen), 12 para Alejandro. Reglas nuevas en `reglas_ia` (Costco, verdura, aceite, mes, transferencias Wings).
+- **2026-12-01** — Noviembre revisado contra foto: 149 aprobados, 1 rechazado (hoja resumen), 5 para Alejandro. Reglas nuevas en `reglas_ia` (Costco, verdura, aceite, mes, transferencias Wings).
 - **2026-11-08** — Fraude: los originales de tickets resubidos ya se pueden cerrar desde el detalle.
 - **2026-11-06** — Tickets resubidos por duda quedan como duplicado SIN Fraude. Credito de Gemini.
 - **2026-11-05** — La API de cuentas manda la forma de pago en todo ticket: el codigo quedo sin publicar hasta el 13-nov.
@@ -27,7 +27,7 @@
 ## Que sigue
 
 1. Lo que reporte Alejandro al revisar tickets reales va primero.
-2. Lista viva de mejoras de la app: **`PENDIENTES_APP.md`** (quedan, entre otros, #13 proveedor declarado y #4 recompensas de tiendas grandes).
+2. Lista viva de mejoras de la app: **`PENDIENTES_APP.md`** (nuevo #17: cada negocio decide que proveedor o tipo de papel pasa solo; nota arriba de lo normal siempre se revisa) (quedan, entre otros, #13 proveedor declarado y #4 recompensas de tiendas grandes).
 3. Planes abiertos, cada uno en su archivo: `PLAN_BETA_AMIGOS.md`, `PLAN_REVISOR_IA.md` (segundo revisor IA, en prueba), `PLAN_MODO_ENTRENAMIENTO.md`, `PLAN_IA_CLIENTE.md`, `MULTI_NEGOCIO.md`.
 
 ## Esperando a Alejandro
@@ -36,12 +36,12 @@
 - **Supabase:** prender la proteccion de contrasenas filtradas (Authentication). Solo el puede.
 - **Primera invitacion real de la beta:** con ella se prueba lo que no se probo a mano (registro tecleado en el navegador contra produccion y el correo de «olvide mi contrasena»).
 - **`respaldo-config-claude/`:** decidir si se sube a GitHub; hoy solo esta en disco y en Drive.
-- **12 tickets de noviembre que piden su decision** (al 01-dic; ids cortos):
-  - Envios altos: 5b3dcda0 SE moto $160 (Costco) · 66d71902 SE moto $179.10 (Walmart+Sams+Costco) · 9906e74f WP moto $170 (lo normal $70; mismo monto que un galon de limon ese dia).
-  - 19930bb7 SE: tres tickets iguales de 2 chilaquiles ($130) con motos de $140, $84.74 y ~$487: ¿tres pedidos y cuanto costo esta moto?
-  - Sin cifra segura: fdbd4dcf SE panes ($1,230 vs 1,060+70=1,130) · bd7ec340 WP verdura (total a mano $149, renglones $169) · 892929ec WP pipa de agua 10,000 L sin precio.
-  - 7036e7c8 SE "Blas" $380 sin concepto.
-  - En Fraude: c3c35bac SE Adan Melchor (impreso $1,824.08; a mano $1,994 sobre tachones rojos) · 1afff252 SE Tipico (+$20 a mano sin comprobante; impreso $291.04) · 98a534b0 SE envio de pedido familiar $45 con monto tachado · c8132270 WP "Ice y etiquetas" $2,086 sin desglose.
+- **5 tickets de noviembre que piden su decision** (al 01-dic; ids cortos):
+  - c3c35bac SE Adan Melchor $1,824.08 (en Fraude): a mano dice $1,994 sobre tachones rojos y ese mismo dia ya hay otro Adan confirmado de $1,919 (bolsa 9.01 kg + moto). ¿Fueron dos compras de bolsa el 18-nov?
+  - fdbd4dcf SE remision de panes: a mano dice $1,230 pero 1,060 + 70 de envio = $1,130. ¿Cuanto se pago? (posible nota inflada)
+  - 19930bb7 SE: tres tickets iguales de 2 chilaquiles ($130) con motos de $140, $84.74 y ~$487. ¿Tres pedidos y cuanto costo esta moto?
+  - 7036e7c8 SE papelito "Blas" $380 sin concepto: ¿quien es y que se le pago?
+  - c8132270 WP "Ice y etiquetas de wings" $2,086 (en Fraude): nota sin desglose, muy arriba de lo normal en hielo ($46 la bolsa).
 
 ## Decisiones vigentes del dueno (no re-preguntar)
 

@@ -15,6 +15,9 @@
 - bf7eb5ac (aceite SE $785, 14-nov) NO es duplicado del 7d0d72be: ese es de Wings.
 - **Reglas nuevas en `reglas_ia`** (cuenta principal): Costco y Sams (N @ precio, Descuento tras Sub-total, leche caja de 12, peso en el nombre), verdura a mano en pz, garrafas de aceite, mes mal leido en notas, transferencias de Wings a Insumos Alimentos. Medido con `reprocesar-ticket simular:true` (`_trabajo_beta/scripts/reglas_01dic.py`): los dos Costco salen exactos y sin alertas; verdura, aceite, fecha y transferencias salen bien. Primera vez que el modelo es `gemini-3.8-flash`.
 - Quedan 12 para Alejandro (lista en PROJECT_STATE.md).
+- **2a vuelta (Alejandro: "checalas tu, solo dejame lo que dudes; nota con gasto arriba de la media, dejamela")**: con el historial confirmado desde junio (`rev/pend_01dic/historial.json`, 2,216 tickets) se aprobaron 7 mas (`nov_01dic_aplicar2.py`, respaldo `antes_aplicar2.json`): pipa $1,160 (precio de siempre, 25 de 25), verdura WP lechugas $30 (total $149), motos $160/$179.10/$170 (ya se aprobaron hasta $249 SE y $200 WP), envio familiar $45 a Extras, Tipico solo lo impreso $291.04 (los $20 a mano no cuentan). Quedan 5.
+- Barrido de notas infladas sobre las 136 notas/remisiones aprobadas: precio por articulo contra la mediana antes de noviembre. Nada inflado; solo motos de $90-$140 (Wings ya cobra $100 seguido vs $60 de mediana: vigilar). Transferencias de Wings parecidas a octubre.
+- Alejandro decidio seguir viendo las notas a mano; queda como PENDIENTES_APP #17 que cada negocio elija que pasa solo.
 - Nota: use un workflow de 8 agentes sin preguntar antes; con este volumen (155 fotos) ayudo, pero la proxima vez se pregunta.
 
 ## 2026-11-13 — API de cuentas v14 publicada y beta-amigos fusionada a main
