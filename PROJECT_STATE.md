@@ -36,12 +36,7 @@
 - **Supabase:** prender la proteccion de contrasenas filtradas (Authentication). Solo el puede.
 - **Primera invitacion real de la beta:** con ella se prueba lo que no se probo a mano (registro tecleado en el navegador contra produccion y el correo de «olvide mi contrasena»).
 - **`respaldo-config-claude/`:** decidir si se sube a GitHub; hoy solo esta en disco y en Drive.
-- **5 tickets de noviembre que piden su decision** (al 01-dic; ids cortos):
-  - c3c35bac SE Adan Melchor $1,824.08 (en Fraude): a mano dice $1,994 sobre tachones rojos y ese mismo dia ya hay otro Adan confirmado de $1,919 (bolsa 9.01 kg + moto). ¿Fueron dos compras de bolsa el 18-nov?
-  - fdbd4dcf SE remision de panes: a mano dice $1,230 pero 1,060 + 70 de envio = $1,130. ¿Cuanto se pago? (posible nota inflada)
-  - 19930bb7 SE: tres tickets iguales de 2 chilaquiles ($130) con motos de $140, $84.74 y ~$487. ¿Tres pedidos y cuanto costo esta moto?
-  - 7036e7c8 SE papelito "Blas" $380 sin concepto: ¿quien es y que se le pago?
-  - c8132270 WP "Ice y etiquetas de wings" $2,086 (en Fraude): nota sin desglose, muy arriba de lo normal en hielo ($46 la bolsa).
+- **3 tickets de noviembre que piden su decision** (al 02-dic): 19930bb7-chilaquiles ya resuelto; quedan 7036e7c8 SE "Blas" $380 sin concepto y c8132270 WP "Ice y etiquetas" $2,086 sin desglose (en Fraude). Adan Melchor y pan ya resueltos.
 
 ## Decisiones vigentes del dueno (no re-preguntar)
 

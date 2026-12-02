@@ -137,6 +137,15 @@ Idea nacida de la revision de noviembre (01-dic), donde Claude aprobo 149 de 155
 ### 19. El mes elegido se queda al cambiar de pestana o seccion (02-dic-2026, Alejandro)
 Hoy cada pantalla del admin arranca en el mes actual: `frontend/app/admin/periodo.tsx` (`SelectorPeriodo`) guarda el periodo con `useState` dentro de cada pagina, asi que al navegar se pierde. Arreglo: guardar desde/hasta en un lugar compartido (contexto en `admin/layout.tsx` o `sessionStorage`) y que todas las paginas lo lean de ahi. Probar en Tickets (todas sus pestanas), Dashboard, Stock, Inventario y Comercios.
 
+### 20. Editar el total del ticket y avisar si no cuadra (02-dic-2026, Alejandro)
+Hoy en el detalle se editan los renglones pero no el total. Pedido: que el total se pueda cambiar igual que un renglon y que al Guardar, si los renglones no suman el total, avise: "Tus articulos suman $X y el total dice $Y. ¿Continuar?". Debe entender el IVA o impuestos que vienen desglosados aparte (si la diferencia es el IVA del papel, no avisar; ver regla de gastos con IVA del 18-sep). Caso real: remision de pan SE 17-nov (fdbd4dcf), total a mano $1,230 cuando era $1,060 + $70 de envio. Ademas: al corregir un renglon el cambio de Alejandro no se guardo (arandano 90 -> 80 seguia en 90): revisar si Guardar falla en silencio cuando la suma no cuadra.
+
+### 21. Guia para tomar fotos de tickets (02-dic-2026, Alejandro)
+Para los gerentes, en la pantalla de subir o en sus instrucciones: un ticket por foto, sobre fondo liso y oscuro; nada de papeles detras ni debajo; no escribir en el reverso de otro ticket (la IA lee lo impreso que se transparenta); que se vea completo y derecho. Ejemplo de que no hacer: papelitos de "Envio moto" escritos en el reverso de tickets de nuestra propia caja (18-nov, 19930bb7), la IA tomo los chilaquiles como gasto y leyo $569.92 en vez de $69.92.
+
+### 22. Foto "no disponible" si el ticket se aprueba mientras esta abierto (02-dic-2026)
+Al confirmar, la foto pasa de `por-revisar` a `archivo/AAAA-MM/`; quien tenia el detalle abierto sigue con la ruta vieja y ve "foto no disponible" hasta recargar. Arreglo: si la URL firmada falla, volver a leer `storage_path_archivo` y reintentar.
+
 ## Hecho
 - 06-oct: la IA corrige faltas de ortografia ("zanaboria", "xanahoria", "huebo") -> `_shared/catalog.ts`.
 - 06-oct: precios por presentacion ("HIELO 5 KG" leido como 1 pz / 1 kg / 5 kg) -> `_shared/precios.ts`; sin falsas alarmas x5 / x20.
