@@ -123,6 +123,20 @@
 ### 17. Que cada negocio decida que pasa solo (01-dic-2026, Alejandro)
 Hoy la regla es fija en el codigo (`papelPideRevision`): toda nota a mano o remision la ve una persona. Alejandro quiere que cada usuario de la app elija, por proveedor o por tipo de papel (nota, remision, transferencia), si pasa solo cuando no trae otra alerta. Excepcion que no se apaga: una nota con gasto arriba de lo normal para ese proveedor o articulo siempre se revisa (ahi se ven las notas infladas). En Santa Elena y Wings se siguen viendo todas por ahora. Va en la configuracion por cuenta (tabla nueva o columna en comercios/formas), nunca en codigo compartido.
 
+### 18. Modo aprendizaje: la IA aprende que aprueba el dueno (02-dic-2026, Alejandro)
+Idea nacida de la revision de noviembre (01-dic), donde Claude aprobo 149 de 155 comparando cada nota con lo ya aprobado en meses anteriores. Es la version automatica de ese criterio y la forma de cumplir el #17.
+- **Donde:** Configuracion de la cuenta, interruptor prendido/apagado. Apagado = todo igual que hoy (las notas las ve una persona).
+- **Plazo de aprendizaje:** el usuario elige 3, 6 o 12 meses (o los que la app estime con sus datos). Mientras aprende, todo se sigue revisando como hoy; la IA solo observa que se aprueba, que se corrige y que se rechaza.
+- **Que aprende (por proveedor o tipo de papel):** precio normal de cada articulo y su rango, monto normal por proveedor (ej. pipa siempre $1,160; moto $60-80), frecuencia (semanal, mensual), y que proveedores nunca han tenido un problema.
+- **Al terminar el plazo:** propone, no impone: "Estas notas las apruebas siempre sin cambios: ¿que pasen solas?". El usuario palomea proveedor por proveedor (enlaza con #17).
+- **Siempre a revision aunque este activo:** gasto o precio arriba de lo normal (nota inflada), proveedor o concepto nuevo, monto tachado o total a mano distinto del impreso, papel repetido, articulo No autorizado o Vigilado.
+- **Aviso honesto al prenderlo (texto corto):** "Entre mas tiempo aprenda, mejor decide. No evita todo el fraude: la unica forma segura es revisar ticket por ticket. En nuestras pruebas acerto en el X% de los casos." El X sale de medir contra lo revisado a mano (base: noviembre 2026, 149 de 155 resueltos sin el dueno y 0 notas infladas aprobadas); medirlo antes de publicar la cifra.
+- **Rastro:** cada ticket aprobado por este modo queda marcado "aprobado por aprendizaje" (regla de evidencia) y el dueno puede ver la lista y revertir.
+- **Base tecnica:** la logica usada a mano esta en `_trabajo_beta/scripts/nov_01dic_aplicar2.py` y en el barrido de notas infladas de la bitacora del 01-dic (precio por articulo contra la mediana de meses anteriores, umbral 1.3x y $25 de impacto). Va por cuenta, nunca en codigo compartido. Relacionado: `PLAN_MODO_ENTRENAMIENTO.md` (ese es para clientes nuevos; este es para clientes con historia).
+
+### 19. El mes elegido se queda al cambiar de pestana o seccion (02-dic-2026, Alejandro)
+Hoy cada pantalla del admin arranca en el mes actual: `frontend/app/admin/periodo.tsx` (`SelectorPeriodo`) guarda el periodo con `useState` dentro de cada pagina, asi que al navegar se pierde. Arreglo: guardar desde/hasta en un lugar compartido (contexto en `admin/layout.tsx` o `sessionStorage`) y que todas las paginas lo lean de ahi. Probar en Tickets (todas sus pestanas), Dashboard, Stock, Inventario y Comercios.
+
 ## Hecho
 - 06-oct: la IA corrige faltas de ortografia ("zanaboria", "xanahoria", "huebo") -> `_shared/catalog.ts`.
 - 06-oct: precios por presentacion ("HIELO 5 KG" leido como 1 pz / 1 kg / 5 kg) -> `_shared/precios.ts`; sin falsas alarmas x5 / x20.
