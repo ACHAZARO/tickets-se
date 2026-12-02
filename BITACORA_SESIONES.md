@@ -21,6 +21,8 @@
 - Alejandro decidio seguir viendo las notas a mano; queda como PENDIENTES_APP #17 que cada negocio elija que pasa solo.
 - Nota: use un workflow de 8 agentes sin preguntar antes; con este volumen (155 fotos) ayudo, pero la proxima vez se pregunta.
 
+- **02-dic, parmesano WP:** 671f6397 (Sam's 24-nov) saltaba como aumento ($693.59 vs $224.03); era otro tamano. "Queso parmesano Kraft" mezclaba 3 codigos/tamanos; separado en 3 presentaciones del insumo nuevo "Queso parmesano Kraft" (kg): 2.04 kg `e4e0a649` (renombrado), 453 g `114f2224`, 680 g `0ca2b625`; 18 renglones e historial movidos por codigo; ticket aprobado. Script `_trabajo_beta/scripts/parmesano_02dic.py`, respaldo `rev/parmesano_02dic/antes.json`. Idea general en PENDIENTES #23. Ojo: `rest('POST')` sin `Prefer: return=representation` no devuelve la fila.
+
 ## 2026-11-13 — API de cuentas v14 publicada y beta-amigos fusionada a main
 
 - Antes de publicar se descargo `api-cuentas` de produccion y se comparo con `origin/main`: iguales (nadie publico encima).
