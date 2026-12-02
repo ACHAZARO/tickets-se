@@ -36,7 +36,7 @@
 - **Supabase:** prender la proteccion de contrasenas filtradas (Authentication). Solo el puede.
 - **Primera invitacion real de la beta:** con ella se prueba lo que no se probo a mano (registro tecleado en el navegador contra produccion y el correo de «olvide mi contrasena»).
 - **`respaldo-config-claude/`:** decidir si se sube a GitHub; hoy solo esta en disco y en Drive.
-- **3 tickets de noviembre que piden su decision** (al 02-dic): 19930bb7-chilaquiles ya resuelto; quedan 7036e7c8 SE "Blas" $380 sin concepto y c8132270 WP "Ice y etiquetas" $2,086 sin desglose (en Fraude). Adan Melchor y pan ya resueltos.
+- **2 tickets de noviembre que piden su decision** (al 02-dic): 7036e7c8 SE "Blas" $380 sin concepto y c8132270 WP "Ice y etiquetas" $2,086 sin desglose (en Fraude). Adan Melchor y pan ya resueltos.
 
 ## Decisiones vigentes del dueno (no re-preguntar)
 
