@@ -159,6 +159,19 @@ Al confirmar, la foto pasa de `por-revisar` a `archivo/AAAA-MM/`; quien tenia el
 
 **Decisiones pendientes:** (1) ¿la pregunta de "otro tamano" la ve solo el dueno al revisar, o tambien el gerente al subir? Recomendacion: solo al revisar. (2) ¿Comparar por $/kg reemplaza la alerta actual por pieza o conviven? Recomendacion: reemplaza cuando hay tamano; por pieza solo si no se sabe.
 
+### 24. Eliminar un ticket que no debio subirse (02-dic-2026, Alejandro)
+**Caso real:** nota a mano WP "Ice y etiquetas" $2,086 (c8132270) en Fraude; el gerente explico que subio despues el comprobante de Mercado Libre por lo mismo (965fc28f, aprobado). Para sacarla, Alejandro borro sus renglones y la confirmo en $0: sale de las sumas, pero queda como "confirmada" y no dice por que.
+**Hoy existe:** Rechazar (sale de las sumas, queda como evidencia, cuenta en Subidos), Quitar de Fraude (en "Mas opciones") y Eliminar SOLO en sucursales de prueba. No es obvio cual usar para un repetido.
+
+**Lluvia de ideas:**
+- **Boton "Eliminar ticket"** en el detalle, para el dueno (y el gerente si el dueno le da el permiso). Pregunta el motivo, obligatorio: *Repetido* (elige cual es el bueno), *Subido por error*, *Prueba*, *Otro* (con texto).
+- **Que NO borre de verdad (recomendado):** lo manda a una seccion "Eliminados": sale de todas las sumas, listas, Excel y API, pero se guarda con foto, quien, cuando y por que, y se puede recuperar. Mensaje: "Se quita de todas las cuentas. Queda en Eliminados por si lo necesitas; no se borra para siempre." Razon: si un gerente pudiera borrar para siempre, podria subir una nota inflada y desaparecerla; la regla de evidencia y "Subidos vs Oficiales" dependen de que nada se pierda.
+- **Diferencia clara con Rechazar:** Rechazar = "el gasto no vale" (cuenta contra el gerente en Subidos). Eliminar = "este papel no debio estar" (repetido o error): no cuenta contra nadie.
+- **Borrado para siempre**, solo dueno y con doble confirmacion ("¿Seguro? Se borra para siempre, incluida la foto. No se puede recuperar."): sucursales de prueba (como hoy) y fotos que no son tickets (una foto personal subida por error, por privacidad).
+- **Atajo para repetidos:** cuando la app ya detecta un papel repetido, ofrecer en el mismo aviso "Eliminar este, el bueno es el otro".
+
+**Decisiones pendientes:** (1) ¿cuanto tiempo se guardan los Eliminados? Recomendacion: siempre (pesan poco; la limpieza de fotos de +1 ano ya existe). (2) ¿El gerente con permiso puede eliminar solo lo que el subio? Recomendacion: si, y nunca un ticket que este en Fraude.
+
 ## Hecho
 - 06-oct: la IA corrige faltas de ortografia ("zanaboria", "xanahoria", "huebo") -> `_shared/catalog.ts`.
 - 06-oct: precios por presentacion ("HIELO 5 KG" leido como 1 pz / 1 kg / 5 kg) -> `_shared/precios.ts`; sin falsas alarmas x5 / x20.
