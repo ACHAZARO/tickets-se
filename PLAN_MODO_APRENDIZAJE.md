@@ -47,13 +47,17 @@ El modo funciona mejor cuando el negocio ya tiene un ritmo: si un mes vende $10,
 "Entre mas tiempo aprenda, mejor decide. No evita todo el fraude: la unica forma segura es revisar ticket por ticket. En nuestras pruebas acerto en el X% de los casos."
 El X se mide antes de publicarlo, corriendo el modo en "solo observar" sobre meses ya revisados a mano (base: noviembre 2026, Santa Elena y Wings).
 
-## Decisiones que faltan (para Alejandro)
+## Decisiones tomadas (Alejandro, 02-dic-2026)
 
-1. **Por que se agrupa lo que pasa solo:** ¿por proveedor (Pipas Ramirez), por tipo de papel (remisiones), o por ambos? Recomendacion: por proveedor; es lo mas facil de entender y de vigilar.
-2. **Promedio de que periodo:** ¿ultimos 3 meses o todo el historial? Recomendacion: ultimos 3-6 meses, para que siga los cambios normales de precio.
-3. **Que pasa con una alerta:** ¿solo va a Por revisar, o tambien manda correo? Recomendacion: Por revisar siempre; correo solo si pasa un monto que el usuario elija.
-4. **Re-aprender:** si el usuario aprueba algo que salto como alerta (la pipa subio de precio de verdad), ¿el nuevo precio se vuelve el normal? Recomendacion: si, despues de 2 o 3 aprobaciones seguidas.
-5. **Quien puede prenderlo:** solo el dueno de la cuenta, no los gerentes.
+1. **Se agrupa por proveedor** (Pipas Ramirez, verdura de tal senor). El usuario palomea proveedor por proveedor.
+2. **Promedio: ultimos 6 meses, con minimo de datos.** Razon estadistica: con 3 meses un proveedor mensual (transferencias de fin de mes) da solo 3 datos y el promedio brinca con uno raro; con 6 hay datos suficientes y aun sigue los cambios de precio. Regla: si el proveedor tiene menos de 8 tickets en 6 meses, se usan hasta 12 meses; si aun asi no llega a 8, **no se le ofrece pasar solo** (no hay con que comparar). Para promediar se usa la **mediana** (el valor de en medio), no el promedio simple: un ticket raro no la mueve.
+   - En pantalla, junto al valor, un **"?"** que explica: "Comparamos contra lo que aprobaste en los ultimos 6 meses. Usamos el valor de en medio para que un ticket raro no cambie lo normal. Si el proveedor tiene pocos tickets, miramos hasta 12 meses."
+3. **Una alerta manda el ticket a Por revisar.** Sin correo por ahora.
+4. **Re-aprender:**
+   - **Sube (fuera del limite):** al aprobarlo la PRIMERA vez, la app pregunta: "¿El nuevo precio ($1,500) queda como normal, o el anterior ($1,160) sigue siendo el normal?". Si elige el nuevo, desde ahi se compara contra $1,500; si elige el anterior, la siguiente vez vuelve a avisar.
+   - **Baja:** se reajusta solo, sin preguntar (mas barato no es riesgo). Detalle para no dar sustos: si despues regresa al precio de antes, la alerta lo dice en claro ("regreso a $1,160, su precio de antes") y se puede aprobar con un toque.
+   - Cada cambio de "normal" queda en el rastro (quien, cuando, de cuanto a cuanto).
+5. **Quien puede prenderlo:** el dueno. Un gerente solo si el dueno le da el permiso "prender/apagar modo aprendizaje" (nuevo permiso por usuario). El gerente nunca cambia los limites de los candados salvo que ese mismo permiso lo incluya (definir al construir).
 
 ## Base tecnica (cuando se construya)
 

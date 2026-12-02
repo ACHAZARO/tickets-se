@@ -124,7 +124,7 @@
 Hoy la regla es fija en el codigo (`papelPideRevision`): toda nota a mano o remision la ve una persona. Alejandro quiere que cada usuario de la app elija, por proveedor o por tipo de papel (nota, remision, transferencia), si pasa solo cuando no trae otra alerta. Excepcion que no se apaga: una nota con gasto arriba de lo normal para ese proveedor o articulo siempre se revisa (ahi se ven las notas infladas). En Santa Elena y Wings se siguen viendo todas por ahora. Va en la configuracion por cuenta (tabla nueva o columna en comercios/formas), nunca en codigo compartido.
 
 ### 18. Modo aprendizaje: la IA aprende que aprueba el dueno (02-dic-2026, Alejandro)
-**Plan completo y actualizado: `PLAN_MODO_APRENDIZAJE.md`** (candados de alerta por proveedor, ventas estables, decisiones pendientes). Lo de abajo es la primera version.
+**Plan completo y actualizado: `PLAN_MODO_APRENDIZAJE.md`** (candados de alerta por proveedor, ventas estables, las 5 decisiones ya tomadas el 02-dic). Lo de abajo es la primera version.
 Idea nacida de la revision de noviembre (01-dic), donde Claude aprobo 149 de 155 comparando cada nota con lo ya aprobado en meses anteriores. Es la version automatica de ese criterio y la forma de cumplir el #17.
 - **Donde:** Configuracion de la cuenta, interruptor prendido/apagado. Apagado = todo igual que hoy (las notas las ve una persona).
 - **Plazo de aprendizaje:** el usuario elige 3, 6 o 12 meses (o los que la app estime con sus datos). Mientras aprende, todo se sigue revisando como hoy; la IA solo observa que se aprueba, que se corrige y que se rechaza.
