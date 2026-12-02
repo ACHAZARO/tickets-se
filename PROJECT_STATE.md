@@ -28,7 +28,7 @@
 
 1. Lo que reporte Alejandro al revisar tickets reales va primero.
 2. Lista viva de mejoras de la app: **`PENDIENTES_APP.md`** (nuevo #17: cada negocio decide que proveedor o tipo de papel pasa solo; nota arriba de lo normal siempre se revisa) (quedan, entre otros, #13 proveedor declarado y #4 recompensas de tiendas grandes).
-3. Planes abiertos, cada uno en su archivo: `PLAN_BETA_AMIGOS.md`, `PLAN_REVISOR_IA.md` (segundo revisor IA, en prueba), `PLAN_MODO_ENTRENAMIENTO.md`, `PLAN_IA_CLIENTE.md`, `MULTI_NEGOCIO.md`.
+3. Planes abiertos, cada uno en su archivo: `PLAN_MODO_APRENDIZAJE.md` (idea, 02-dic), `PLAN_BETA_AMIGOS.md`, `PLAN_REVISOR_IA.md` (segundo revisor IA, en prueba), `PLAN_MODO_ENTRENAMIENTO.md`, `PLAN_IA_CLIENTE.md`, `MULTI_NEGOCIO.md`.
 
 ## Esperando a Alejandro
 
