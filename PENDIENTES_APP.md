@@ -147,6 +147,18 @@ Para los gerentes, en la pantalla de subir o en sus instrucciones: un ticket por
 ### 22. Foto "no disponible" si el ticket se aprueba mientras esta abierto (02-dic-2026)
 Al confirmar, la foto pasa de `por-revisar` a `archivo/AAAA-MM/`; quien tenia el detalle abierto sigue con la ruta vieja y ve "foto no disponible" hasta recargar. Arreglo: si la URL firmada falla, volver a leer `storage_path_archivo` y reintentar.
 
+### 23. Mismo articulo, otro tamano: no es aumento de precio (02-dic-2026, Alejandro) — PRIORIDAD ALTA
+**Caso real:** WP Sam's 24-nov (671f6397) salto "Queso parmesano Kraft $693.59, normalmente $224.03". No subio: es el bote de 2.04 kg. El articulo mezclaba 3 tamanos, cada uno con su codigo: `981040331 QSO PARME KR` 2.04 kg (Sam's, $693.59), `981050173 KRAFT PARMES` 453 g (Sam's, $105-133), `686491 KRAFT PARMESAN 680` 680 g (Costco, $183-224). Resuelto a mano 02-dic: 3 presentaciones del insumo "Queso parmesano Kraft" (kg), renglones e historial de precios movidos por codigo (`_trabajo_beta/scripts/parmesano_02dic.py`, respaldo en `rev/parmesano_02dic/`).
+
+**Lluvia de ideas (para decidir antes de construir):**
+- **Caso A, el papel SI es distinto (Sam's, Costco, facturas):** es lo mas comun y lo mas facil. El codigo o el nombre impreso ya dice que es otra presentacion. Hoy la app los junta porque el sinonimo se pego al articulo equivocado. Arreglo: cuando el precio brinca y el renglon trae un codigo/nombre distinto al de las compras anteriores, en vez de "aumento de precio" preguntar: **"¿Es otro tamano del mismo articulo?"** con 3 botones: *Otro tamano* (crea la presentacion y la agrupa en el insumo; pide el tamano y sugiere uno: "$693.59 al precio de siempre por kg ≈ 2.1 kg"), *Subio de precio*, *Es otro articulo*.
+- **Caso B, el papel dice EXACTAMENTE lo mismo y el tamano cambia (notas a mano, "queso parmesano" a secas):** idea de Alejandro, la recomiendo: **medida por renglon**. En el ticket, el renglon tiene un campo "esta compra trae: 2.04 kg" que vale solo para esa compra; no cambia el articulo. El inventario suma lo capturado (453 g + 2.04 kg = 2.49 kg) y el precio se compara **por kg**, no por pieza, asi no salta alarma falsa.
+- **Comparar precios por unidad base siempre que se sepa el tamano** ($/kg, $/lt). Sirve para A y B, y de paso deja ver que tamano conviene (enlaza con la idea de sugerencias de precios: 453 g sale a ~$265/kg, 2.04 kg a ~$340/kg).
+- **La app recuerda que un articulo viene en varios tamanos:** si el precio nuevo cuadra con un tamano ya conocido (± 10%), propone ese tamano sin preguntar de mas.
+- **Lo ideal es que el papel venga distinto, si.** En tiendas grandes ya pasa (codigo). En notas a mano se puede pedir al gerente que escriba el tamano (entra en la guia #21), pero la app no debe depender de eso: por eso el campo por renglon.
+
+**Decisiones pendientes:** (1) ¿la pregunta de "otro tamano" la ve solo el dueno al revisar, o tambien el gerente al subir? Recomendacion: solo al revisar. (2) ¿Comparar por $/kg reemplaza la alerta actual por pieza o conviven? Recomendacion: reemplaza cuando hay tamano; por pieza solo si no se sabe.
+
 ## Hecho
 - 06-oct: la IA corrige faltas de ortografia ("zanaboria", "xanahoria", "huebo") -> `_shared/catalog.ts`.
 - 06-oct: precios por presentacion ("HIELO 5 KG" leido como 1 pz / 1 kg / 5 kg) -> `_shared/precios.ts`; sin falsas alarmas x5 / x20.
