@@ -42,6 +42,8 @@ App móvil para que los gerentes de los restaurantes de Alejandro (Santa Elena y
 
 ## 2. Dónde nos quedamos (a 2026-09-19)
 
+> **Actualización 2026-12-13 (solo documentos; manda `PROJECT_STATE.md`):** producción sigue en `main` = `2112025` (13-nov; último cambio de pantallas `bc3f9ba`, 08-nov). Migraciones hasta la **117**. **Tickets faltantes está RETIRADO** desde el 04-nov y sus 6 reportes se borraron: lo que dice sobre eso la actualización del 03-nov ya no vale. Noviembre quedó revisado el 01 y 02 de diciembre. La guía `CLAUDE.md` se recortó el 12-dic: qué hizo cada migración y los comandos CLI viven en `reglas/migraciones-y-comandos.md`. Los documentos se suben a `beta-amigos`, que va adelante de `main` solo con documentos; empujar a `main` vuelve a publicar la app. El historial de sesiones ya no lo guarda claude-mem (apagado el 30-nov) sino `historial/auto.py`: ver `~\.claude\CLAUDE.md`.
+
 > **Actualización 2026-11-03 (beta para negocios de amigos, detalle en `PROJECT_STATE.md`):** en producción (`main` = `ea2cbc0`) ya están el aislamiento por negocio (101 a 111), alta por invitación (`crear-cuenta`), Por revisar con lote, asistente de inicio, Cerebro nuevo, Negocios, Tickets faltantes, cerrar mes y sugerencias de precios. Funciones publicadas el 03-nov: `procesar-ticket`, `reprocesar-ticket`, `confirmar-admin`, `revisor-ia`, `revisar-precio`, `api-cuentas`, `enviar-alerta-email`, `crear-cuenta`. Migraciones hasta la **114**. Tickets faltantes ya tiene cargados 6 reportes reales. Scripts de operación y medición en `_trabajo_beta/scripts` (fuera de git, sí va a Drive).
 
 > **Actualización 2026-10-16:** en producción (`main` = `ffe3b63`) ya están: artículos Ocasional / No autorizado (094-096), Fraude por
@@ -81,6 +83,8 @@ App móvil para que los gerentes de los restaurantes de Alejandro (Santa Elena y
 
 ## 3. Estado verificado en vivo hoy (2026-09-19)
 
+> **Verificado en vivo 2026-12-13:** `main` y `beta-amigos` al parejo de GitHub; Vercel producción READY en `2112025` (13-nov) y previews de `beta-amigos` READY; 12 funciones ACTIVE (`procesar-ticket` v70, `reprocesar-ticket` v39, `confirmar-admin` v18, `confirmar-ticket` v15, `api-cuentas` v14, `verificar-pin` v11, `revisor-ia` v9, `enviar-alerta-email` v6, `conteo-gerente` v5, `revisar-precio` v4, `crear-cuenta` v1, `avisos-gerente` v1); última migración aplicada `117_fraude_cerrar_original_huerfano`; 35 tablas en `public`, todas con RLS y sin políticas para anon; por revisar: 35 de Santa Elena, 49 de Wings Palace y 2 en `vale` (prueba); llaves de API activas: `Programa de revision de cuentas` y `ChatGPT`; `node scripts/test-migraciones-esquemas.mjs` pasa. Respaldo a Drive: última corrida 2026-12-09 00:51, en `G:\Mi unidad\00 PARA RECONECTAR AGENTES\Claude\Documents-Claude\` (falló 1 archivo de otro proyecto, ninguno de tickets); lo del 12 y 13 de diciembre entra en la siguiente corrida.
+
 > **Verificado en vivo 2026-11-03:** Vercel READY en `ea2cbc0`; todas las páginas responden 200; página del gerente lee con `sucursal_publica` y sin sesión no se lista ninguna sucursal; como Alejandro (simulado en SQL): cuenta principal activa, 2,029 tickets, 3 sucursales, 74 pendientes. Las cuentas de QA y sus fotos se borraron.
 
 | Qué | Resultado | Fuente |
@@ -102,7 +106,7 @@ App móvil para que los gerentes de los restaurantes de Alejandro (Santa Elena y
 
 ## 4. Pendientes (en orden de importancia)
 
-**Decisión pendiente de Alejandro (03-nov):** `respaldo-config-claude/` no está en GitHub porque el permiso automático de Claude Code bloqueó subirla; sigue en disco y en Drive. Falta también prender la protección de contraseñas filtradas en Supabase Auth.
+**Decisión pendiente de Alejandro (03-nov; precisada el 2026-12-13):** de `respaldo-config-claude/` **sí** hay una versión en GitHub, la del 2026-09-26 (38 archivos). Lo que no se ha subido es la versión refrescada: el 03-nov el permiso automático de Claude Code bloqueó subirla y desde entonces espera su decisión; la del 2026-12-13 está en disco y va a Drive con el siguiente respaldo. Falta también prender la protección de contraseñas filtradas en Supabase Auth.
 
 **Nuevos del 03-nov (Alejandro):** (a) [RETIRADO 04-nov: Tickets faltantes ya no esta en la app, ver PROJECT_STATE] probar Tickets faltantes (ya tiene cargados Santa Elena de agosto a octubre y Wings de julio a septiembre; falta octubre de Wings) y dar su veredicto; (b) resolver Por revisar: un toque para el lote, "Conozco la tarjeta" por cada tarjeta y unas 26 preguntas; (c) primera invitación real desde Configuración → Negocios, que además prueba el registro tecleado y el correo de "Olvidé mi contraseña"; (d) para que los correos de alerta lleguen a otros negocios: verificar un dominio en Resend y poner el secret `ALERTAS_REMITENTE`.
 

@@ -21,64 +21,13 @@ Web app movil para que gerentes de restaurantes (Santa Elena) suban fotos de tic
 
 ---
 
-## Estructura del proyecto
+## Estructura del proyecto (mapa corto; el detalle se ve en las carpetas)
 
-```
-revision de tickets/
-+-- CLAUDE.md                          <- ESTE ARCHIVO (guia principal)
-+-- PROJECT_STATE.md                   <- estado vivo del proyecto
-+-- .gitignore
-|
-+-- frontend/                          <- Next.js app (Vercel)
-|   +-- app/
-|   |   +-- layout.tsx                 # Layout global (dark theme)
-|   |   +-- page.tsx                   # Landing "/" (redirige o home)
-|   |   +-- globals.css                # Tailwind + custom
-|   |   +-- sucursal/
-|   |       +-- [slug]/
-|   |           +-- page.tsx           # PIN auth -> verificar-pin
-|   |           +-- subir/
-|   |               +-- page.tsx       # Captura + envio async
-|   +-- lib/
-|   |   +-- supabase.ts               # Cliente Supabase (anon key)
-|   +-- .env.local                     # NUNCA commitear
-|   +-- .env.local.example             # Template de env vars
-|   +-- next.config.mjs                # Config Next.js (.mjs, NO .ts)
-|   +-- package.json
-|   +-- tailwind.config.ts
-|   +-- tsconfig.json
-|
-+-- backend/                           <- Edge Functions (Deno)
-|   +-- supabase/
-|       +-- functions/
-|           +-- _shared/
-|           |   +-- cors.ts            # Headers CORS compartidos
-|           |   +-- google-sheets.ts   # Auth SA + append a Sheets
-|           +-- verificar-pin/
-|           |   +-- index.ts           # POST {slug, pin} -> JWT sesion
-|           +-- procesar-ticket/
-|           |   +-- index.ts           # POST multipart -> Gemini -> DB
-|           +-- confirmar-ticket/
-|           |   +-- index.ts           # Legacy gerente: POST {registro_id} -> Sheets + archivo
-|           +-- confirmar-admin/
-|           |   +-- index.ts           # Admin confirma tickets revisados
-|           +-- reprocesar-ticket/
-|           |   +-- index.ts           # Admin relanza IA y reemplaza renglones
-|           +-- enviar-alerta-email/
-|               +-- index.ts           # Resend para alertas criticas
-|           +-- crear-cuenta/
-|               +-- index.ts           # Alta de un negocio con invitacion (enlace de un solo uso)
-|           +-- api-cuentas/
-|               +-- index.ts           # API SOLO LECTURA + conector MCP para IAs (llave tk_..., ver API_CUENTAS.md y PLAN_IA_CLIENTE.md)
-|
-+-- supabase/
-|   +-- migrations/
-|       +-- 001_initial_schema.sql     # Schema completo (4 tablas + RLS)
-|
-+-- scripts/                           <- Scripts de setup (no produccion)
-    +-- create-sheet.js                # Crear spreadsheet (no usado)
-    +-- setup-sheet.js                 # Configurar headers del sheet
-```
+- `frontend/` -- app Next.js (Vercel la despliega; root `./frontend`). `app/sucursal/[slug]/` es el flujo del gerente (PIN -> `subir/`) y `app/admin/` el panel. `lib/supabase.ts` usa la anon key. `.env.local` NUNCA se commitea (plantilla: `.env.local.example`).
+- `backend/supabase/functions/` -- una carpeta por edge function; **la lista real es esa carpeta**. `_shared/` trae lo comun (`cors.ts`, `google-sheets.ts`, `renglones.ts`).
+  `verificar-pin` (POST {slug, pin} -> JWT de sesion) · `procesar-ticket` (POST multipart -> Gemini -> DB) · `confirmar-admin` (el admin confirma tickets revisados) · `reprocesar-ticket` (el admin relanza la IA y reemplaza renglones) · `confirmar-ticket` (**legacy** del gerente: POST {registro_id} -> Sheets + archivo) · `enviar-alerta-email` (Resend, alertas criticas) · `crear-cuenta` (alta de un negocio con invitacion, enlace de un solo uso) · `api-cuentas` (API **SOLO LECTURA** + conector MCP para IAs, llave `tk_...`; ver `API_CUENTAS.md` y `PLAN_IA_CLIENTE.md`) · `revisor-ia` (segundo revisor IA, en prueba) · `revisar-precio`, `avisos-gerente`, `conteo-gerente`.
+- `supabase/migrations/` -- migraciones SQL numeradas (en la raiz, NO dentro de `backend/`). Que hizo cada una: `reglas/migraciones-y-comandos.md`.
+- `scripts/` -- setup y pruebas, no produccion: `create-sheet.js` (no se usa), `setup-sheet.js` (encabezados del Sheet), `test-migraciones-esquemas.mjs` (prueba del candado de esquemas).
 
 ---
 
@@ -121,7 +70,7 @@ revision de tickets/
 ## Base de datos (schema)
 
 ### Tablas
-- **`sucursales`** -- slug URL-safe para QR/rutas. RLS: lectura publica de sucursales activas.
+- **`sucursales`** -- slug URL-safe para QR/rutas. RLS: sin lectura publica desde la migracion `110` (la pagina del gerente lee por la funcion `sucursal_publica`).
 - **`empleados`** -- PIN hasheado con bcrypt (pgcrypto). Nunca texto plano.
 - **`sucursal_empleados`** -- relacion N:M entre sucursales y empleados.
 - **`registros_tickets`** -- auditoria completa + campos Gemini + hash anti-dupes + `sheets_row_id`.
@@ -220,7 +169,7 @@ Configurados como Supabase Secrets (`npx supabase secrets set`):
 | `superpowers:writing-plans` | Tareas multi-paso |
 | `superpowers:executing-plans` | Seguir un plan aprobado |
 | `code-reviewer` | Despues de cambios significativos; 2do pase sobre el diff en commits >200 LOC |
-| `historial` | Historial de sesiones viejas (sistema propio; claude-mem ELIMINADO 2026-11-12) |
+| `historial` | Historial de sesiones viejas (base propia: `auto.py` guarda solo; claude-mem esta apagado desde el 2026-11-30) |
 | `frontend-design` | Redisenos grandes de UI |
 | `anthropic-skills:pdf` / `xlsx` | Si necesitan reportes |
 | Conector de Vercel (claude.ai) | Problemas de deployment y verificar builds (el plugin `vercel` se desinstaló el 2026-11-12) |
@@ -244,7 +193,7 @@ Configurados como Supabase Secrets (`npx supabase secrets set`):
 - Commits frecuentes con mensajes descriptivos
 - Push a GitHub despues de cada commit significativo
 - Si cambias schema: crear nueva migracion SQL
-- Si cambias edge functions: desplegar con `npx supabase functions deploy <nombre>`
+- Si cambias edge functions: desplegarlas (lo normal es con Supabase MCP; los comandos CLI estan en `reglas/migraciones-y-comandos.md`)
 - Si cambias frontend: Vercel auto-deploya desde GitHub
 
 ### Al cerrar sesion (OBLIGATORIO)
@@ -256,44 +205,10 @@ Configurados como Supabase Secrets (`npx supabase secrets set`):
 
 ---
 
-## Comandos CLI de referencia
+## Migraciones y comandos CLI
 
-> Seccion heredada del flujo con Codex (retirado 2026-07-28). Los comandos siguen siendo utiles como referencia manual; Claude normalmente despliega con Supabase MCP y Vercel auto-deploya desde GitHub.
-
-```bash
-# Supabase
-npx supabase functions deploy verificar-pin --project-ref dlmqqmvrgkilptawllep
-npx supabase functions deploy procesar-ticket --project-ref dlmqqmvrgkilptawllep
-npx supabase functions deploy confirmar-ticket --project-ref dlmqqmvrgkilptawllep
-npx supabase functions deploy confirmar-admin --project-ref dlmqqmvrgkilptawllep
-npx supabase functions deploy reprocesar-ticket --project-ref dlmqqmvrgkilptawllep
-npx supabase functions deploy enviar-alerta-email --project-ref dlmqqmvrgkilptawllep
-npx supabase migration new <nombre>
-npx supabase db push --project-ref dlmqqmvrgkilptawllep
-
-# Vercel (desde /frontend)
-cd frontend && npx vercel --prod
-
-# Google Sheets (no hay CLI, usar scripts/setup-sheet.js como referencia)
-```
-
-## Migraciones aplicadas (001–029)
-- `001` schema base (sucursales, empleados, registros_tickets, verificar_pin)
-- `002` fix search_path pgcrypto · `003` tablas backoffice · `004` columnas registros · `005` seed categorias
-- `006` auth/RLS admin · `007` RLS read empleados · `008` ventas + objetivos_costo
-- `009` admin sucursales/empleados + RPC admin_guardar_empleado · `010` ticket_items (multi-producto)
-- `011` RLS storage (fotos para admin) · `012` pg_cron limpiar imagenes +1 año
-- `013` categorias y catalogo por sucursal (sucursal_id NULL=global)
-- `014` eliminar tickets admin · `015` categoria cuenta_operativo · `016` comercios conocidos
-- `017` cerebro/huerfanos + RPC ligar_huerfano · `018` precios/equivalencias
-- `019` consumo_inventario · `020` backfill productos en limbo · `021` descuentos
-- `022` tipos de alerta para flujo unificado en Tickets (`sin_fecha`, `precio_anomalo`)
-- `023` RLS admin-only (`admin_users`/`is_admin()`) · `024` grants de RPC (hardening)
-- `025` equivalencia 2 niveles (`contiene_sub_cantidad`/`contiene_sub_unidad`): caja → pz → ml
-- `026` revision de fraude (`sospechoso`, `sospecha_motivo`/`origen`/`grupo`/`estado`)
-- `027` hardening RPC grants v2 · `028` `ticket_items.orden` · `029` storage admin-only
-- `030`–`055`: ver `BITACORA_SESIONES.md` (IA de lectura, revision contra foto, envios, Bodega, etc.)
-- `056` `resumen_tickets` (subidos vs oficiales) + `api_keys` + `sucursales.es_prueba` · `057` motivo fraude primero · `058` ajustes de revision (duplicado confirmado cuenta $0; solo sucursales activas) · `059` cinta de empaque a Bodega · `060` `cuentas` + llaves de API atadas a una cuenta (la API nunca es global) · `068` `desglose_categoria` (API `/desglose`: una categoria por producto, ej. Bodega) · `069` unidades en minusculas en el desglose · `070`-`072` unificar productos del catalogo (motor con respaldo, detector `sugerir_unificaciones`, descartados) · `075` indices por producto + detector rapido (65 ms) · `076`-`079` INSUMOS (un insumo = varias presentaciones; Entradas y Stock suman juntas) · `081`-`082` `reporte_tickets` (API `/tickets` + hoja Tickets del Excel: ticket por ticket con estado y desglose) · `083` NOTAS del gerente al subir (`registros_tickets.nota` / `nota_para_ia`): solo para humanos, NUNCA se mandan a Gemini; salen en `reporte_tickets` (`notas`), la API y el Excel · `084`-`086` FORMAS DE PAGO: `formas_pago` por cuenta (las crea el admin en Sucursales; `sale_de_caja`; se apagan, no se borran) + `ticket_pagos` (una forma = todo el ticket, monto NULL; varias = monto por forma; sin filas = no registrado, antes del 03-oct-2026); obligatorio al subir; alerta `pagos_no_cuadran` si un mixto no suma el total (no se aprueba solo); `reporte_tickets` con `pagos`, `forma_pago_texto`, `importe_caja/otros`, `motivo_rechazo`, `moneda`, `actualizado` · `087` `revisor_ia_pruebas` (bitacora del SEGUNDO REVISOR IA en prueba; ver `PLAN_REVISOR_IA.md`) · `094`-`096` articulos Ocasional / No autorizado (`catalogo_productos.uso`, `ticket_items.autorizacion`) · `097` resolver fraude por grupo · `098` modo entrenamiento · `099` ARTICULOS VIGILADOS (`catalogo_productos.vigilar` + `vigilar_motivo`; alerta `articulo_vigilado` a Por revisar, el revisor IA nunca la aprueba) · `100` unificar productos conserva Vigilar · `101` aislamiento por cuenta (RLS, `mi_cuenta()`, `cuenta_usuarios`) · `102`-`103` alertas `pago_distinto` y `nota_a_mano` · `104` invitaciones, alta de cuenta, tope por mes, panel de negocios · `105` historial de precios en la unidad del articulo · `106` categorias de la cuenta de prueba · `107`-`108` tarjetas conocidas · `109` cerrar mes y `salidas_caja` (tickets faltantes) · `110` sucursal de prueba por cuenta y fin de la politica anon de sucursales · `111` cualquier renglon puede no contar · `112` funciones de trigger sin permiso de ejecucion · `113`-`114` `salidas_caja.tickets_extra` y `no_es` (una salida con varios tickets; "no es este") · `115` `tarjeta_repone_caja`: el gerente paga con su tarjeta y toma de la caja, ese papel ya no se pregunta · `116` unificar conserva la marca mas estricta (no_autorizado > ocasional > normal) y la decision de cada renglon
+- **Migraciones aplicadas: 001–117.** Que hizo cada una (trae reglas de negocio: formas de pago, notas del gerente que NUNCA van a la IA, articulos vigilados, llaves de API atadas a una cuenta): `reglas/migraciones-y-comandos.md`. **Leelo antes de tocar el esquema.** Cada migracion nueva se anota ALLA; aqui solo se sube el numero.
+- **Comandos CLI de referencia** (deploy manual de edge functions, `db push`, Vercel): mismo archivo. Lo normal sigue siendo Supabase MCP para funciones y migraciones, y que Vercel despliegue solo al hacer push a `main`.
 
 ## Base compartida: un esquema por sistema (2026-11-12)
 El proyecto de Supabase `tickets-se` (`dlmqqmvrgkilptawllep`) aloja Tickets y, mas adelante, el POS (a futuro seran uno):
@@ -331,14 +246,8 @@ Tickets de sucursales reales NO se eliminan (se rechazan) para no perder evidenc
 3. **SHA-256 anti-dupes** -- campo `hash_imagen` en `registros_tickets`.
 4. **Google Sheets tabs** -- se crean automaticamente por mes (`2026-06`). El codigo en `_shared/google-sheets.ts` maneja la creacion.
 5. **Rate limiting** -- `verificar-pin` tiene rate limit en memoria (5 intentos/minuto por slug). Se resetea en cold start.
-6. **RLS** -- activo en todas las tablas. Solo `sucursales` tiene policy publica de lectura. Todo lo demas requiere service_role.
+6. **RLS** -- activo en todas las tablas (35, verificado en la base el 2026-12-13). Ya no hay ninguna policy publica: la de `sucursales` se quito en la migracion `110`. Las policies que hay son solo para `authenticated`; todo lo demas requiere service_role.
 
 ---
 
-## Historial de sesiones — sistema propio `historial` (claude-mem ELIMINADO 2026-11-12)
-
-El plugin **claude-mem** fue **ELIMINADO el 2026-11-12** (entró en un bucle que se observaba a sí mismo y gastaba tokens; además corría programas en cada acción). No reinstalarlo. Todo su historial se conservó y se consulta con el skill propio **`historial`** (`python ~/.claude/skills/historial/buscar.py "texto"`), solo cuando este `CLAUDE.md` + el estado vivo + `MEMORY.md` no respondan. Al cerrar una sesión sustancial se guarda una nota con `anotar.py`. Detalle en `~\.claude\CLAUDE.md`.
-
----
-
-**Ultima actualizacion:** 2026-07-28 — Codex retirado del flujo (Claude unico agente); skills estandar actualizadas; claude-mem reactivado. (Anterior 2026-06-08: Tickets concentra revision, renglones y relectura IA. Detalle en `BITACORA_SESIONES.md`.) 2026-11-12: una sola guia (AGENTS.md apunta aqui), estado corto que se reescribe y bitacora aparte.
+**Ultima actualizacion:** 2026-07-28 — Codex retirado del flujo (Claude unico agente); skills estandar actualizadas; claude-mem reactivado. (Anterior 2026-06-08: Tickets concentra revision, renglones y relectura IA. Detalle en `BITACORA_SESIONES.md`.) 2026-11-12: una sola guia (AGENTS.md apunta aqui), estado corto que se reescribe y bitacora aparte. 2026-11-28: seccion de historial al dia (claude-mem restaurado el 2026-11-18). 2026-12-12: estructura resumida a un mapa corto; migraciones y comandos CLI movidos tal cual a `reglas/migraciones-y-comandos.md`; seccion de historial retirada (claude-mem apagado el 2026-11-30; manda `~\.claude\CLAUDE.md`). 2026-12-13: migracion `117` anotada, RLS corregido contra la base (ya no hay lectura publica de `sucursales`), lista de migraciones completada en `reglas/` y documentos subidos a `beta-amigos`.

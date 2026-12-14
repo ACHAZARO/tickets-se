@@ -5,6 +5,46 @@
 
 ---
 
+## 2026-12-13 (tarde) — Documentos subidos a `beta-amigos` y estado puesto al dia (desde el workspace)
+
+- Pedido de Alejandro, en la sesion del workspace: «lo de tickets lo abro y neccesito lo revises y lo dejes al 100%». Alcance tomado: documentos y recuperacion del proyecto. Nada de codigo, nada desplegado y en la base solo lecturas.
+- Subido a `origin/beta-amigos`, solo documentos: `CLAUDE.md` recortada + `reglas/migraciones-y-comandos.md` (nuevo) + `PROJECT_STATE.md` + esta bitacora + `RECUPERACION.md`. En un commit aparte, la linea de `API_CUENTAS.md` del 05-dic (llaves `Programa de revision de cuentas` y `ChatGPT`; comprobado en `api_keys`: las dos activas).
+- `main` NO se toco: `beta-amigos` va adelante solo con documentos y empujar a `main` vuelve a publicar la app.
+- Segundo pase independiente sobre el recorte de la guia (agente verificador): ninguna regla perdida (formas de pago, notas del gerente que NUNCA van a la IA, articulos vigilados, llaves de API atadas a una cuenta y comandos CLI siguen literales en `reglas/`); las 12 funciones de la guia son las 12 carpetas; ninguna ruta citada esta rota. Hallo que la lista de migraciones nunca describio 17 numeros (`061`-`067`, `073`, `074`, `080`, `088`-`093`) ni la segunda `097`: ya venia asi antes del recorte y se completo hoy leyendo el comentario inicial de cada archivo. Tambien se alineo la linea de despliegue de la guia (decia desplegar con `npx supabase functions deploy`; lo normal es Supabase MCP).
+- `PROJECT_STATE.md` traia cinco datos viejos, corregidos: (1) fecha del 01-dic; (2) decia `main` = `beta-amigos` y `beta-amigos` ya iba 11 commits de documentos adelante; (3) "falta solo el commit"; (4) decia que `respaldo-config-claude/` solo estaba en disco y en Drive, y la version del 26-sep SI esta en GitHub (38 archivos; lo que no se ha subido es la refrescada, que el permiso automatico bloqueo el 03-nov); (5) seguia esperando decision sobre dos tickets de noviembre ya resueltos el 02-dic (7036e7c8 confirmado $380; c8132270 rechazado como repetido de 965fc28f).
+- Verificado hoy: Vercel produccion READY en `2112025` (13-nov) y previews de `beta-amigos` READY; 12 edge functions activas = las 12 carpetas de `backend/supabase/functions/` (`api-cuentas` sigue en v14 del 13-nov; ninguna otra publicada desde el 03-nov); 118 archivos en `supabase/migrations/` = 001–117 con el `097` repetido (en la base tambien hay dos); candado de esquemas pasa; por revisar: 35 de Santa Elena (subidos del 1 al 12 de diciembre), 49 de Wings Palace (del 3 al 13) y 2 viejos de la sucursal de prueba `vale`.
+- `respaldo-config-claude/` refrescado EN DISCO con los comandos de su README (34 archivos de memoria, guia global, metodo, 3 agentes, `settings.json` y 13 scripts de workflow; escaneo de llaves sobre sus 54 archivos: sin coincidencias). NO se subio a GitHub: sigue siendo decision de Alejandro. En su README se corrigieron la fecha, los conteos y la ruta de Drive (decia `G:\Mi unidad\Respaldo Claude\...`, que no existe; la real es `G:\Mi unidad\00 PARA RECONECTAR AGENTES\Claude\Documents-Claude\...`).
+- `RECUPERACION.md`: bloques del 2026-12-13 en las secciones 2, 3 y 4.
+- Respaldo a Drive: NO se corrio (lo corre Alejandro). La ultima corrida es del 09-dic.
+- Habia dos sesiones de tickets abiertas ofreciendo el mismo commit; se hizo desde el workspace y a la nueva se le aviso antes para que no escribiera encima.
+- Copias de los archivos antes de este cambio: `_archive/guias-2026-12-13-cierre/` y `_archive/kit-antes-2026-12-13/`.
+
+## 2026-12-13 — Dos datos verificados contra la base (desde el workspace, solo documentos)
+
+- `list_migrations`: la `117_fraude_cerrar_original_huerfano` SI esta aplicada (version 20261108155405, desde el 2026-11-08). La guia y `reglas/migraciones-y-comandos.md` ya dicen 001–117.
+- RLS: 35 tablas en `public`, las 35 con RLS; 35 policies, todas para `authenticated`, ninguna para anon. En `sucursales` solo queda `cuenta_sucursales` (la `sucursales_activas_publicas` se quito en la `110`; la pagina del gerente lee por `sucursal_publica`). Corregidas la linea de `sucursales` y la nota tecnica 6 de la guia.
+- Solo lecturas en la base (`list_migrations` y consultas SELECT a `pg_policies` y `pg_class`). Nada de codigo, nada desplegado, nada commiteado: sigue pendiente el commit de `reglas/` + `CLAUDE.md` + `PROJECT_STATE.md` + esta bitacora.
+- Respaldo de los cuatro archivos antes de este cambio: `_archive/guias-2026-12-13/`.
+
+## 2026-12-12 — Guia recortada (revision general de Claude Code, hecha desde el workspace)
+
+- Pedido de Alejandro ("Arregla todo") tras el `/doctor` del 11-dic. Solo documentos: nada de codigo, base de datos ni despliegues. **Sin commit ni push**: la guia ya traia cambios locales sin commit de otras sesiones y no se mezclaron en un commit.
+- `CLAUDE.md`: 22970 -> 16668 bytes. (1) El arbol de carpetas (desfasado: mostraba una sola migracion y le faltaban funciones) quedo como mapa corto, con las notas que no salen del codigo. (2) "Migraciones aplicadas (001–116)" y "Comandos CLI de referencia" se MOVIERON tal cual a `reglas/migraciones-y-comandos.md` (5595 bytes); en la guia queda un apuntador y las migraciones nuevas se anotan alla. (3) Se retiro la seccion "Historial de sesiones ... claude-mem (restaurado 2026-11-18)": claude-mem esta apagado desde el 2026-11-30 y la regla vigente vive en `~\.claude\CLAUDE.md`. (4) Renglon de `historial` en la tabla de skills, al dia. Verificado por script: ninguna linea se perdio fuera de esas cuatro piezas.
+- Deshacer: copiar `_archive/guias-2026-12-12/CLAUDE.md` sobre `CLAUDE.md` y borrar `reglas/migraciones-y-comandos.md`. **No usar `git restore`**: se llevaria tambien los cambios sin commit de otras sesiones.
+- **Para la siguiente sesion de este proyecto (visto, NO tocado):**
+  - En disco existe `supabase/migrations/117_fraude_cerrar_original_huerfano.sql`, pero la guia y `PROJECT_STATE.md` dicen "hasta la 116". Confirmar con `list_migrations` si la 117 esta aplicada y anotarla.
+  - "Notas tecnicas" #6 dice que `sucursales` tiene policy publica de lectura; la migracion `110` dice que la politica anon de sucursales termino. Verificar cual es cierta y corregir la otra.
+  - `RECUPERACION.md` (12-nov) avisa que la guia trae datos viejos (modelo de Gemini, Google Sheets). No se reviso aqui.
+  - `respaldo-config-claude/global/CLAUDE.md` es la foto del 2026-11-03 de la guia global (anterior al apagado de claude-mem y al candado nuevo de Mercado Libre). No se toco: es el kit de recuperacion y trae cambios sin commit de otras sesiones. Refrescarlo con los comandos de su README en el proximo cierre sustancial.
+
+---
+
+## 2026-12-05 — Llave de API aparte para ChatGPT
+
+- ChatGPT recibia 401 por no tener llave. Se creo la fila `ChatGPT` en `api_keys` (cuenta principal, solo lectura); copia local en `_secretos/llave-api-chatgpt.txt`. Probada: con llave 200, sin llave 401. Revocar: `update api_keys set activa=false where nombre='ChatGPT'`.
+
+---
+
 ## 2026-12-01 — Revision de noviembre (Santa Elena y Wings) y reglas nuevas de la IA
 
 - Pedido de Alejandro: revisar noviembre, corregir la IA donde fallo, aprobar con criterio y dejar solo lo que de verdad pide decision.
