@@ -12,6 +12,7 @@
 
 1. **No toques nada todavía.** Lee en este orden: el índice maestro `Documents\Claude\RECUPERACION.md` (si existe) → este archivo → `DIRECTORIO_CUENTAS.md` → `CLAUDE.md` → `PROJECT_STATE.md` (las primeras ~140 líneas son las últimas sesiones) → `respaldo-config-claude/memoria-proyecto/MEMORY.md`.
    **Ojo:** `CLAUDE.md` tiene puntos viejos (dice Gemini 2.5-flash, migraciones hasta la 029, y da a entender que Google Sheets funciona). Para esos datos manda este archivo y `PROJECT_STATE.md`: hoy es Gemini 3.8, migraciones aplicadas hasta la 057 y Sheets **no** funciona.
+   **Al 2026-12-13:** ese «Ojo» es de septiembre. Hoy `CLAUDE.md` y `PROJECT_STATE.md` están al día (migraciones hasta la 117; el modelo de la IA lo fija el secret `GEMINI_MODEL`), `PROJECT_STATE.md` es corto y la historia vive en `BITACORA_SESIONES.md`. Los documentos al día están en la rama `beta-amigos`: si la carpeta viene de un clon de GitHub (baja `main`), haz `git checkout beta-amigos` antes de leer.
 2. **Quién es Alejandro y cómo trabajar con él:** emprendedor con ideas claras, conocimientos limitados de programación/seguridad/diseño. Tú eres su experto técnico: explica en lenguaje simple, recomienda UNA opción con razones, responde siempre en español. El contrato completo (RUTA CRÍTICA) está en `respaldo-config-claude/global/CLAUDE.md` y `METODOLOGIA.md`.
 3. **Si la computadora nueva no tiene `~\.claude\CLAUDE.md` y `METODOLOGIA.md`, restáuralos primero** desde `respaldo-config-claude/global/` (sección 6, paso 5).
 4. **Nunca pidas ni escribas contraseñas o llaves en el chat, en archivos o en commits.** Alejandro las pega él mismo en el panel de cada servicio. Tú le dices exactamente dónde.
@@ -163,6 +164,8 @@ El remote debe ser `https://ACHAZARO@github.com/ACHAZARO/tickets-se.git` (**ACHA
 ```bash
 git clone https://ACHAZARO@github.com/ACHAZARO/tickets-se.git "C:/Users/koach/Documents/Claude/Projects/revisión de tickets"
 ```
+**Al 2026-12-13:** el clon baja `main`, la rama por defecto: trae el código vigente (`main` y `beta-amigos` tienen el mismo código) pero los documentos del 13-nov. Los documentos al día están en `beta-amigos`: después de clonar, `git checkout beta-amigos`. El kit de recuperación **sí** está en GitHub desde el 26-sep (con la memoria de esa fecha); la memoria más nueva está en la copia de Drive. El párrafo que sigue es la foto de septiembre.
+
 El clon trae el código hasta `a15eb6c`, pero **no** trae `.env.local`, ni este kit de recuperación (`RECUPERACION.md`, `DIRECTORIO_CUENTAS.md`, `respaldo-config-claude/`), ni los cambios sin commit, porque nada de eso está en GitHub. Sin el kit no hay memoria de las decisiones: se reconstruye con `PROJECT_STATE.md` y `CLAUDE.md` (sí están en GitHub) y hay que pedirle a Alejandro las decisiones y cuentas de `DIRECTORIO_CUENTAS.md` §7. Por eso conviene subir el kit a GitHub (ver riesgo 3).
 
 **Paso 4 — Reconectar Git con GitHub** (Alejandro entra él; Claude no teclea contraseñas):
