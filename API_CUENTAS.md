@@ -214,6 +214,7 @@ Solo se guarda el **hash SHA-256** de la llave (tabla `api_keys`); la llave real
 - **Llave nueva:** generar `tk_` + 48 caracteres hex al azar y guardar el SHA-256 de la llave COMPLETA (con el `tk_`) **indicando de que cuenta es**:
   `insert into api_keys (nombre, key_hash, cuenta_id) values ('nombre', '<sha256>', '<id de la cuenta>')` (`cuenta_id` es obligatorio; tablas `cuentas` y `sucursales.cuenta_id`, migracion 060).
   Cuenta actual: `Alejandro (cuenta principal)`, con Santa Elena, Wings Palace y PRUEBA.
+- Llaves de la cuenta principal: `Programa de revision de cuentas` y `ChatGPT` (`_secretos/llave-api-chatgpt.txt`, 2026-12-05).
 - **Revocar:** `update api_keys set activa = false where nombre = '...'`. `last_used_at` dice cuando se uso por ultima vez.
 - Si la llave se filtra: revocarla y crear otra (2 minutos).
 - La funcion debe desplegarse siempre con `verify_jwt=false` (la llave `tk_` no es un JWT; con `true` el gateway la rechaza).
