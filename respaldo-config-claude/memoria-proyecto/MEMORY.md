@@ -14,9 +14,22 @@
 - [Evidencia siempre](evidencia_siempre.md) -- 19-sep: nunca borrar/pisar lo que suben los gerentes; Subidos vs Oficiales para cobrar; ver AUDITORIA_EVIDENCIA.md
 - [Cerebro/Vault de la IA](cerebro_vault_design.md) -- Rediseño vault tipo Obsidian: paneles ligados (no grafo), ligas tipadas Comercio/Categoria/Producto. Plan por fases (PLAN_CEREBRO.md). Hechas 0,1,3 + fix renglón
 - [Subidos vs Oficiales + API cuentas](subidos_vs_oficiales_api.md) -- 19-sep: detectar gerentes que inflan tickets; definiciones (RPC resumen_tickets), API api-cuentas POR CUENTA (nunca global), llave en _secretos/, sin monto_papel (ticket alterado = monto real + Fraude)
-- [Respaldo a Drive y recuperacion](respaldo_drive_recuperacion.md) -- 19-sep: RECUPERACION.md + DIRECTORIO_CUENTAS.md; respaldo manual a G:\Mi unidad\Respaldo Claude; _secretos NUNCA a Drive
+- [Respaldo a Drive y recuperacion](respaldo_drive_recuperacion.md) -- 19-sep: RECUPERACION.md + DIRECTORIO_CUENTAS.md; respaldo manual a G:\Mi unidad\00 PARA RECONECTAR AGENTES\Claude; _secretos NUNCA a Drive
 - [Unificar productos](unificar_productos.md) -- 20-sep: duplicados del catalogo se detectan, se avisan en Cerebro y se PREGUNTAN; nunca se unen solos; motor con respaldo (070-075)
 - [Insumos y presentaciones](insumos_presentaciones.md) -- 20-sep: un insumo, varios tamanos; inventario suma (Sal 1kg + 1.1kg = 2.1 kg) y cada presentacion guarda su precio
 - [Vision: gestion por IA](vision_gestion_por_ia.md) -- 24-sep: clientes manejan la app desde su IA; fases 0-1 hechas (blindaje fotos + MCP lectura), siguen acciones
 - [Notas del gerente](notas_gerente.md) -- 26-sep: nota opcional al subir; solo humanos, NUNCA a Gemini; en API/reporte/Excel
-- [Idea: formas de pago](idea_formas_de_pago.md) -- 25-sep (solo idea): forma de pago = dimension aparte de categoria; transferencia se liga a su ticket; nomina via CheckPro
+- [Formas de pago](idea_formas_de_pago.md) -- 03-oct hecho: formas por cuenta (sale_de_caja), mixto con montos, no cuadra = revision; NULL = no registrado
+- [Boveda con pista](boveda_con_pista.md) -- 28-sep: llaves solo cifradas en Drive; BOVEDA CLAUDE.cmd abre/actualiza; contrasena NUNCA en el chat
+- [Cuentas Wings fuera de Claude](cuentas_wings_fuera_de_claude.md) -- Desktop\Cuentas Wings Palace es de ChatGPT/Antigravity; Claude no escribe ahi
+- [Segundo revisor IA](revisor_ia_segundo.md) -- 03-oct: Gemini juzga tickets con alertas; criterios de venta; ronda 03-nov: no cumple para aprobar solo, sigue en prueba
+- [Supabase corta a 1000 filas](supabase_tope_1000.md) -- 4-oct: .limit(8000) devuelve 1000; Gasto de jun/jul salia corto; usar traerTodo() en tandas
+- [Idea: sugerencias de precios](idea_sugerencias_precios.md) -- 4-oct (pendiente): comparar por kg del insumo (harina 4 kg 43% mas barata) y sugerir tamano/comercio
+- [Articulos no autorizados](articulos_no_autorizados.md) -- 05-oct: Ocasional / No autorizado; se decide por renglon; regla en BD (094-096); sumas filtran autorizacion
+- [Modo entrenamiento](idea_modo_entrenamiento.md) -- 05-oct (diseño, sin construir): cliente nuevo; IA acepta todo y aprende; plantillas por giro; pasos palomeables
+- [Desplegar desde produccion](desplegar_desde_produccion.md) -- 06-oct: descargar la edge function publicada y comparar antes de publicar; otras sesiones publican sin commitear
+- [Articulos vigilados](articulos_vigilados.md) -- 10-oct: interruptor Vigilar (siempre a Por revisar, sigue en Stock/precios); en produccion desde 16-oct
+- [Beta para amigos](beta_amigos.md) -- 03-nov: como operar y probar produccion sin navegador (CLI, _trabajo_beta, QA con sesion inyectada); que queda sin probar
+- [Por revisar y lote](por_revisar_lote.md) -- 03-nov: pasa solo / lote / uno por uno con reglas fijas, no con el revisor IA; alertas suaves; papel repetido no se cierra
+- [Decisiones al revisar octubre](decisiones_revision_octubre.md) -- 03-nov: reenvio por falla de la app no es fraude; fecha rara = fecha de subida; transferencias sin cantidad
+- [Tickets faltantes](tickets_faltantes.md) -- 04-nov: RETIRADO y datos borrados; su bot de contabilidad aclara la caja; volvera al conectar su POS

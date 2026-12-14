@@ -107,7 +107,7 @@ App móvil para que los gerentes de los restaurantes de Alejandro (Santa Elena y
 
 ## 4. Pendientes (en orden de importancia)
 
-**Decisión pendiente de Alejandro (03-nov; precisada el 2026-12-13):** de `respaldo-config-claude/` **sí** hay una versión en GitHub, la del 2026-09-26 (38 archivos). Lo que no se ha subido es la versión refrescada: el 03-nov el permiso automático de Claude Code bloqueó subirla y desde entonces espera su decisión; la del 2026-12-13 está en disco y va a Drive con el siguiente respaldo. Falta también prender la protección de contraseñas filtradas en Supabase Auth.
+**Decidido por Alejandro el 2026-12-13:** la versión refrescada de `respaldo-config-claude/` (foto del 2026-12-13, 54 archivos; escaneo de llaves sin coincidencias) se subió a GitHub con su OK («Sí, súbela»). Antes solo estaba la del 2026-09-26 (38 archivos): el 03-nov el permiso automático de Claude Code bloqueó subir la nueva y quedó esperando su decisión. También va a Drive con el siguiente respaldo. **Pendiente de Alejandro:** prender la protección de contraseñas filtradas en Supabase Auth.
 
 **Nuevos del 03-nov (Alejandro):** (a) [RETIRADO 04-nov: Tickets faltantes ya no esta en la app, ver PROJECT_STATE] probar Tickets faltantes (ya tiene cargados Santa Elena de agosto a octubre y Wings de julio a septiembre; falta octubre de Wings) y dar su veredicto; (b) resolver Por revisar: un toque para el lote, "Conozco la tarjeta" por cada tarjeta y unas 26 preguntas; (c) primera invitación real desde Configuración → Negocios, que además prueba el registro tecleado y el correo de "Olvidé mi contraseña"; (d) para que los correos de alerta lleguen a otros negocios: verificar un dominio en Resend y poner el secret `ALERTAS_REMITENTE`.
 
@@ -164,7 +164,7 @@ El remote debe ser `https://ACHAZARO@github.com/ACHAZARO/tickets-se.git` (**ACHA
 ```bash
 git clone https://ACHAZARO@github.com/ACHAZARO/tickets-se.git "C:/Users/koach/Documents/Claude/Projects/revisión de tickets"
 ```
-**Al 2026-12-13:** el clon baja `main`, la rama por defecto. Ese día `main` se igualó a `beta-amigos`, así que trae código y documentos al día; si después `beta-amigos` vuelve a ir adelante (los documentos se suben primero ahí), haz `git checkout beta-amigos`. El kit de recuperación **sí** está en GitHub desde el 26-sep (con la memoria de esa fecha); la memoria más nueva está en la copia de Drive. El párrafo que sigue es la foto de septiembre.
+**Al 2026-12-13:** el clon baja `main`, la rama por defecto. Ese día `main` se igualó a `beta-amigos`, así que trae código y documentos al día; si después `beta-amigos` vuelve a ir adelante (los documentos se suben primero ahí), haz `git checkout beta-amigos`. El kit de recuperación **sí** está en GitHub: desde el 26-sep, y refrescado el 2026-12-13 con la memoria de ese día; lo que se guarde después está en el disco y en la copia de Drive. El párrafo que sigue es la foto de septiembre.
 
 El clon trae el código hasta `a15eb6c`, pero **no** trae `.env.local`, ni este kit de recuperación (`RECUPERACION.md`, `DIRECTORIO_CUENTAS.md`, `respaldo-config-claude/`), ni los cambios sin commit, porque nada de eso está en GitHub. Sin el kit no hay memoria de las decisiones: se reconstruye con `PROJECT_STATE.md` y `CLAUDE.md` (sí están en GitHub) y hay que pedirle a Alejandro las decisiones y cuentas de `DIRECTORIO_CUENTAS.md` §7. Por eso conviene subir el kit a GitHub (ver riesgo 3).
 

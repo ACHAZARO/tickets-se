@@ -19,7 +19,7 @@
 
 ## Ultimas sesiones (detalle en la bitacora)
 
-- **2026-12-13** — Solo documentos: guia recortada y `reglas/migraciones-y-comandos.md` subidas a `beta-amigos` tras un segundo pase de revision; lista de migraciones completada (faltaban 17 numeros); este estado y `RECUPERACION.md` al dia; kit `respaldo-config-claude/` refrescado en disco; `main` igualada a `beta-amigos` con OK de Alejandro.
+- **2026-12-13** — Solo documentos: guia recortada y `reglas/migraciones-y-comandos.md` subidas a `beta-amigos` tras un segundo pase de revision; lista de migraciones completada (faltaban 17 numeros); este estado y `RECUPERACION.md` al dia; kit `respaldo-config-claude/` refrescado y subido a GitHub (foto del 2026-12-13, con OK de Alejandro); `main` igualada a `beta-amigos` con OK de Alejandro.
 - **2026-12-12** — Solo documentos: guia `CLAUDE.md` recortada; migraciones y comandos CLI movidos a `reglas/migraciones-y-comandos.md`.
 - **2026-12-05** — Llave de API aparte para ChatGPT (`api_keys`, solo lectura).
 - **2026-12-01 y 02** — Noviembre revisado contra foto: 149 aprobados, 1 rechazado (hoja resumen) y 5 para Alejandro: 4 resueltos el 02-dic (c8132270 comprobado en la base el 13-dic) y 1 por confirmar con el (7036e7c8, abajo). Reglas nuevas en `reglas_ia` (Costco, verdura, aceite, mes, transferencias Wings). Parmesano de Wings separado por tamano.
@@ -44,7 +44,6 @@
 - **Primera invitacion real de la beta:** con ella se prueba lo que no se probo a mano (registro tecleado en el navegador contra produccion y el correo de «olvide mi contrasena»).
 - **Ticket 7036e7c8 (Santa Elena, $380):** en la base esta confirmado desde el 02-dic 09:05 como «Obleas», con categoria y articulo y sin alertas abiertas. El estado del 02-dic (09:28) lo seguia listando como «Blas, sin concepto». Si «Obleas» es correcto, no hay nada que hacer.
 - **Boveda:** la llave de ChatGPT (`_secretos/llave-api-chatgpt.txt`, 05-dic) es posterior a la ultima boveda (`BOVEDA_2026-11-27_1219.7z`): entra cuando corra `BOVEDA CLAUDE.cmd` → Actualizar. Mientras, esa llave solo existe en esta computadora (se puede generar otra).
-- **`respaldo-config-claude/` (version refrescada):** en GitHub esta la version del 2026-09-26 (38 archivos, repo privado). La refrescada del 2026-12-13 (guia global, metodo, agentes, `settings.json` sin secretos y la memoria del proyecto) esta solo en disco: el 03-nov el permiso automatico de Claude Code bloqueo subirla y desde entonces la decision es suya.
 
 ## Decisiones vigentes del dueno (no re-preguntar)
 

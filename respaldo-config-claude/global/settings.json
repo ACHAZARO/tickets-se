@@ -2,7 +2,6 @@
   "permissions": {
     "allow": []
   },
-  "enableWorkflows": true,
   "hooks": {
     "PreToolUse": [
       {
@@ -10,26 +9,89 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"C:/Python314/python.exe\" \"C:/Users/koach/.claude/hooks/proteger_publicidad_ml.py\""
+            "command": "\"C:/Python314/pythonw.exe\" \"C:/Users/koach/.claude/hooks/proteger_publicidad_ml.py\""
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Python314/pythonw.exe\" \"C:/Users/koach/.claude/hooks/caveman_inicio.py\""
+          },
+          {
+            "type": "command",
+            "command": "\"C:/Python314/pythonw.exe\" \"C:/Users/koach/.claude/skills/historial/auto.py\" inicio"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Python314/pythonw.exe\" \"C:/Users/koach/.claude/skills/historial/auto.py\" turno"
           }
         ]
       }
     ]
   },
+  "enableWorkflows": true,
   "enabledPlugins": {
     "superpowers@superpowers-marketplace": true,
-    "claude-mem@thedotmack": true,
-    "vercel@claude-plugins-official": true,
-    "codex@local": false,
-    "ruflo-core@ruflo": true,
-    "ruflo-swarm@ruflo": true,
-    "ruflo-autopilot@ruflo": true,
-    "ruflo-federation@ruflo": true,
-    "playground@claude-plugins-official": true,
-    "skill-creator@claude-plugins-official": true,
-    "double-shot-latte@superpowers-marketplace": true,
-    "superpowers-chrome@superpowers-marketplace": true,
-    "private-journal-mcp@superpowers-marketplace": true
+    "skill-creator@claude-plugins-official": false,
+    "legal@synced": false,
+    "product-management@synced": false,
+    "design@synced": false,
+    "cowork-plugin-management@synced": false,
+    "cloudflare@cloudflare": true,
+    "claude-mem@thedotmack": false,
+    "brainstorming@synced": false,
+    "caveman@synced": false,
+    "caveman-commit@synced": false,
+    "caveman-review@synced": false,
+    "claud@synced": false,
+    "code-reviewer@synced": false,
+    "dispatching-parallel-agents@synced": false,
+    "executing-plans@synced": false,
+    "finishing-a-development-branch@synced": false,
+    "receiving-code-review@synced": false,
+    "requesting-code-review@synced": false,
+    "stop-slop@synced": false,
+    "subagent-driven-development@synced": false,
+    "systematic-debugging@synced": false,
+    "test-driven-development@synced": false,
+    "using-git-worktrees@synced": false,
+    "using-superpowers@synced": false,
+    "verification-before-completion@synced": false,
+    "wings-palace@synced": false,
+    "writing-plans@synced": false,
+    "writing-skills@synced": false,
+    "brainstorming@inline": false,
+    "caveman@inline": false,
+    "caveman-commit@inline": false,
+    "caveman-review@inline": false,
+    "claud@inline": false,
+    "code-reviewer@inline": false,
+    "cowork-plugin-management@inline": false,
+    "dispatching-parallel-agents@inline": false,
+    "executing-plans@inline": false,
+    "finishing-a-development-branch@inline": false,
+    "receiving-code-review@inline": false,
+    "requesting-code-review@inline": false,
+    "stop-slop@inline": false,
+    "subagent-driven-development@inline": false,
+    "systematic-debugging@inline": false,
+    "test-driven-development@inline": false,
+    "using-git-worktrees@inline": false,
+    "using-superpowers@inline": false,
+    "verification-before-completion@inline": false,
+    "wings-palace@inline": false,
+    "writing-plans@inline": false,
+    "writing-skills@inline": false
   },
   "extraKnownMarketplaces": {
     "superpowers-marketplace": {
@@ -38,30 +100,31 @@
         "url": "https://github.com/obra/superpowers-marketplace.git"
       }
     },
+    "cloudflare": {
+      "source": {
+        "source": "github",
+        "repo": "cloudflare/skills"
+      }
+    },
     "thedotmack": {
       "source": {
-        "source": "github",
-        "repo": "thedotmack/claude-mem"
-      }
-    },
-    "local": {
-      "source": {
         "source": "directory",
-        "path": "C:\\Users\\koach\\.claude\\plugins\\local\\marketplace"
-      }
-    },
-    "ruflo": {
-      "source": {
-        "source": "github",
-        "repo": "ruvnet/ruflo"
+        "path": "C:\\Users\\koach\\.claude\\plugins\\local\\claude-mem-fijo"
       }
     }
   },
+  "advisorModel": "fable",
   "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
   "skipWorkflowUsageWarning": true,
   "theme": "auto",
+  "switchModelsOnFlag": false,
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
-  "switchModelsOnFlag": false
+  "skillOverrides": {
+    "wordpress-elementor": "off",
+    "wordpress-pro": "off",
+    "caveman-commit": "off",
+    "caveman-review": "off"
+  }
 }

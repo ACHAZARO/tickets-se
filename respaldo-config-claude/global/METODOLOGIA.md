@@ -37,7 +37,7 @@
 
 ## 5. CERRAR Y REPORTAR
 
-- Actualiza estado vivo del proyecto + memoria curada ANTES del mensaje final.
+- REESCRIBE el estado vivo del proyecto (foto de hoy; no apilar bloques de sesión: eso va a la bitácora del proyecto y a `historial`) + memoria curada ANTES del mensaje final.
 - El reporte empieza por el RESULTADO ("qué quedó y funciona"), después el detalle. Lenguaje simple para Alejandro; términos técnicos explicados en una frase.
 - **Honestidad total:** si algo falló, quedó a medias o no se pudo verificar, se dice tal cual ("aplicado pero sin verificación visual") — nunca se maquilla ni se da por hecho.
 - Los pendientes de Alejandro van en lista corta y accionable al final.
@@ -50,11 +50,12 @@ En tareas complejas NO se hace todo en el hilo principal: se reparte por costo/c
 |---|---|---|
 | Lectura/búsqueda masiva, inventarios, extracción de datos | **Haiku** (barato y rápido) | subagente `lector` (definido en `~\.claude\agents\lector.md`) |
 | Pases de verificación independientes tras cambios grandes | **Sonnet** | subagente `verificador` (`~\.claude\agents\verificador.md`); para barridos grandes: workflow con varios verificadores en paralelo, uno por área |
+| Buscar fallas silenciosas (errores tragados, catch vacíos, respuestas sin revisar) en código que toca dinero, pagos, nómina o datos de clientes | **Sonnet** | subagente `cazador-fallas-silenciosas` (`~\.claude\agents\cazador-fallas-silenciosas.md`) |
 | Razonamiento difícil, arquitectura, decisiones, síntesis final, todo lo que toca producción | **El modelo principal de la sesión** (el más capaz disponible) | directo en el hilo principal |
 
 Reglas del reparto:
 - **El hilo principal nunca delega el juicio final.** Los subagentes reportan hallazgos; el principal los evalúa, decide y verifica. Un hallazgo de subagente no se acepta sin revisar su evidencia.
-- Los agentes `lector` y `verificador` tienen su modelo FIJADO en su definición — funcionan igual sin importar qué modelo lleve la sesión (una sesión de Sonnet también puede despachar lectores Haiku).
+- Los agentes `lector`, `verificador` y `cazador-fallas-silenciosas` tienen su modelo FIJADO en su definición — funcionan igual sin importar qué modelo lleve la sesión (una sesión de Sonnet también puede despachar lectores Haiku).
 - Subtareas independientes se despachan EN PARALELO (varios lectores a la vez), no en fila.
 - Esto aplica en Claude Code (donde existen subagentes/workflows). En superficies sin subagentes: trabajo secuencial, recortando alcance si no alcanza (ver sección 7).
 
@@ -69,4 +70,4 @@ Reglas del reparto:
 
 ---
 
-**Mantenimiento:** si una sesión descubre una mejora real a este método (fricción repetida, paso faltante), se registra vía `task-observer` y se propone a Alejandro — este archivo no se edita en silencio.
+**Mantenimiento:** si una sesión descubre una mejora real a este método (fricción repetida, paso faltante), se anota en la nota de cierre de `historial` (campo «aprendido») y se propone a Alejandro — este archivo no se edita en silencio.
